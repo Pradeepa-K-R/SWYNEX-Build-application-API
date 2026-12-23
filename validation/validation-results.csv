@@ -1,0 +1,12 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,List all applications,HTTP 200 and 24 initial records,HTTP 200 and 24 records retrieved,PASS,screenshots/T01-list-applications.png; screenshots/T11-final-data-verification.png
+T02,Create new application,HTTP 201 and total increases to 25,HTTP 201 and APPLICATION-0025 created with total 25,PASS,screenshots/T02-post-http-status-201.png; screenshots/T02-created-application-details.png; screenshots/T02-application-count-verification.png
+T03,Missing required field,HTTP 400 and required field error,HTTP 400 - All five fields are required,PASS,screenshots/T03-missing-required-field.png
+T04,Duplicate application ID,HTTP 409 and duplicate ID rejection,HTTP 409 - Application ID already exists,PASS,screenshots/T04-duplicate-application-id.png
+T05,Candidate status update,HTTP 200 and open to pending,HTTP 200 - Status changed from open to pending,PASS,screenshots/T05-candidate-status-update.png
+T06,Recruiter status update,HTTP 200 and pending to closed,HTTP 200 - Status changed from pending to closed,PASS,screenshots/T06-recruiter-status-update.png
+T07,Viewer permission,HTTP 403 and update rejected,HTTP 403 - Viewer cannot update application status,PASS,screenshots/T07-viewer-permission.png
+T08,Invalid status transition,HTTP 400 and direct open to closed rejected,HTTP 400 - Invalid status transition,PASS,screenshots/T08-invalid-status-transition.png
+T09,Application not found,HTTP 404 for nonexistent application,HTTP 404 - Application not found,PASS,screenshots/T09-application-not-found.png
+T10,Unauthorized reviewer,HTTP 403 and reviewer update rejected,HTTP 403 - Unauthorized reviewer,PASS,screenshots/T10-unauthorized-reviewer.png
+T11,Final data verification,HTTP 200 and expected statuses preserved,HTTP 200 - 0016 closed; 0017 open; 0019 pending; 0002 pending; total 24 before POST retest,PASS,screenshots/T11-final-data-verification.png
