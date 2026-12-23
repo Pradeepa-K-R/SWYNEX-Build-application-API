@@ -47,13 +47,13 @@ This project extends the candidate workflow designed in Task 1 by implementing R
 ## System Architecture
 
 ```mermaid
-flowchart TD
-    A[Client or PowerShell] --> B[Express REST API]
-    B --> C[Input Validation]
-    C --> D[Workflow and Permission Checks]
-    D --> E[In-Memory Application Collection]
-    F[Supplied CSV Dataset] --> E
-    E --> G[JSON Response]
+graph TD
+    A["Client or PowerShell"] --> B["Express REST API"]
+    B --> C["Input Validation"]
+    C --> D["Workflow and Permission Checks"]
+    D --> E["In-Memory Application Collection"]
+    F["Supplied CSV Dataset"] --> E
+    E --> G["JSON Response"]
     G --> A
 ```
 
@@ -62,9 +62,9 @@ The diagram represents the main processing components. Validation and permission
 ## Application Workflow
 
 ```mermaid
-flowchart LR
-    A[Open] -->|Candidate| B[Pending]
-    B -->|Authorized Recruiter| C[Closed]
+graph LR
+    A["Open"] -->|Candidate| B["Pending"]
+    B -->|Authorized Recruiter| C["Closed"]
 ```
 
 | Acting Role | Allowed Operation |

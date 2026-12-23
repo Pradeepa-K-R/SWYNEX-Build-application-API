@@ -159,7 +159,7 @@ Example Response:
 ## 9. Workflow Rules
 
 ```mermaid
-flowchart LR
+graph LR
     A[Open] -->|Candidate| B[Pending]
     B -->|Authorized Recruiter| C[Closed]
 ```

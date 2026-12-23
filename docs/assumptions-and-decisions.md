@@ -39,7 +39,7 @@
 The application follows this workflow:
 
 ```mermaid
-flowchart LR
+graph LR
     A[Open] -->|Candidate| B[Pending]
     B -->|Authorized Recruiter| C[Closed]
 ```
