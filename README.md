@@ -1,5 +1,11 @@
 # Recruitment Portal – Application API
 
+## Live hosted demo
+
+[Open API health](https://swynex-application-api.vercel.app/)
+
+Verified HTTP 200 on December 31, 2026; 24 supplied synthetic practice records loaded. The demo runs in serverless memory, so changes may reset when the function restarts or run on a different instance. Role selection is a simulation, not real authentication. No production or personal recruitment data should be submitted.
+
 ![Node.js](https://img.shields.io/badge/Node.js-Backend-green)
 ![Express.js](https://img.shields.io/badge/Express.js-REST_API-black)
 ![Validation](https://img.shields.io/badge/Validation-11%2F11_Passed-brightgreen)
