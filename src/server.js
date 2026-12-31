@@ -2,7 +2,8 @@
 const loadApplications = require("./dataLoader");
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
 
 let applications = [];
 
@@ -35,8 +36,8 @@ async function startServer() {
 
         console.log(`${applications.length} applications loaded successfully`);
 
-        app.listen(PORT, "127.0.0.1", () => {
-            console.log(`Server running at http://127.0.0.1:${PORT}`);
+        app.listen(PORT, HOST, () => {
+            console.log(`Server running at http://${HOST}:${PORT}`);
         });
     } catch (error) {
         console.error("Dataset loading failed:", error.message);
