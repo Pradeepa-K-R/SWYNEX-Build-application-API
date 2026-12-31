@@ -6,8 +6,19 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
 
 let applications = [];
+let datasetReady;
+function ensureDataset() {
+    if (!datasetReady) datasetReady = loadApplications().then(rows => { applications = rows; }).catch(error => { datasetReady = undefined; throw error; });
+    return datasetReady;
+}
+
 
 app.use(express.json());
+app.use(async (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    try { await ensureDataset(); next(); }
+    catch { res.status(503).json({ success: false, message: "Practice dataset unavailable" }); }
+});
 
 // Health check
 app.get("/", (req, res) => {
@@ -32,7 +43,7 @@ app.get("/api/applications", (req, res) => {
 // Load dataset and start server
 async function startServer() {
     try {
-        applications = await loadApplications();
+        await ensureDataset();
 
         console.log(`${applications.length} applications loaded successfully`);
 
@@ -45,7 +56,7 @@ async function startServer() {
     }
 }
 
-startServer();
+
 
 // POST API - Create application
 app.post("/api/applications", (req, res) => {
@@ -115,6 +126,10 @@ app.post("/api/applications", (req, res) => {
             success: false,
             message: "Invalid reviewer role"
         });
+    }
+
+    if (process.env.VERCEL && !/^(?:\d{4}-\d{2}-\d{2}|DATE_PLACEHOLDER)$/.test(submitted_date)) {
+        return res.status(400).json({ success: false, message: "Demo: use a fictional ISO date" });
     }
 
     const newApplication = {
@@ -225,3 +240,7 @@ app.patch("/api/applications/:id/status", (req, res) => {
         data: application
     });
 });
+
+
+if (require.main === module) startServer();
+module.exports = app;
